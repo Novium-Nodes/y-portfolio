@@ -1,0 +1,59 @@
+/* =========================================================================
+   Layout Styles (3D Tilt & Continuous Tech Marquee)
+   ========================================================================= */
+
+/* 3D tilt perspective */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.25s ease-out;
+}
+
+/* Continuous Horizontal Tech Marquee */
+.marquee-container {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+[dir="rtl"] .marquee-track {
+  animation: marqueeScrollRtl 34s linear infinite;
+}
+[dir="rtl"] .marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marqueeScrollRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+.light #techMarquee {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+}
+.light .marquee-pill {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.light .marquee-pill:hover {
+  border-color: #10b981 !important;
+  color: #059669 !important;
+}

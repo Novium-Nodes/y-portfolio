@@ -1,0 +1,44 @@
+/* =========================================================================
+   Responsive & Accessibility Styles (Prefers-Reduced-Motion)
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-float,
+  .glitch-float-excited,
+  .glitch-celebrate,
+  .glitch-nod,
+  .glitch-tilt,
+  .glitch-spin-trick,
+  .glitch-heart-eye,
+  .glitch-thinking-visor {
+    animation: none !important;
+  }
+  .glitch-mood-icon-updating,
+  .glitch-mood-icon-updated,
+  .glitch-bubble-swap {
+    animation: none !important;
+  }
+  .glitch-eye-widening {
+    animation: none !important;
+  }
+  .glitch-confetti-particle,
+  .glitch-attractor-particle,
+  .glitch-heart-particle,
+  .glitch-antenna-ring,
+  .glitch-beacon-ripple {
+    animation: none !important;
+    display: none !important;
+  }
+  .glitch-flicker {
+    animation: none !important;
+  }
+  .glitch-wave {
+    animation: none !important;
+  }
+  .glitch-yawn {
+    animation: none !important;
+  }
+  #glitchEyesContainer {
+    transition: none !important;
+  }
+}
