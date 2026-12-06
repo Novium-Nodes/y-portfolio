@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Youssif Mohamed Sobhy | Software Developer @ Novium Nodes</title>
+  <meta name="author" content="Youssif Mohamed Sobhy" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="description" content="Youssif Mohamed Sobhy — Software Developer @ Novium Nodes. Selected web applications, business systems, offline-first workflows, and Android delivery." />
+  <meta property="og:title" content="Youssif Mohamed Sobhy | Software Developer @ Novium Nodes" />
+  <meta property="og:description" content="Selected software projects, business systems, and offline-first application workflows by Youssif Mohamed Sobhy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://givoid.vercel.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Youssif Mohamed Sobhy | Software Developer" />
+  <meta name="twitter:description" content="Selected software projects and practical digital systems." />
+  <link rel="canonical" href="https://givoid.vercel.app/" />
+
+  <script type="application/ld+json" id="personStructuredData">{"@context":"https://schema.org","@type":"Person","name":"Youssif Mohamed Sobhy","jobTitle":"Software Developer","worksFor":{"@type":"Organization","name":"Novium Nodes"},"url":"https://givoid.vercel.app/"}</script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (EN) & Cairo (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- GSAP Animation Engine & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            cairo: ['Cairo', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              emerald: '#10b981',
+              teal: '#06b6d4',
+              slate: '#0f172a',
+              darkcard: '#1e293b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 selection:bg-emerald-500 selection:text-white min-h-screen relative overflow-x-hidden">
+
+  <!-- Interactive Dynamic Particle / Grid Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 pointer-events-none z-0 transition-opacity duration-300"></canvas>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[140px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[140px] pointer-events-none z-0"></div>
+
+  <!-- Navigation Bar -->
+  <header id="navbar" class="sticky top-0 z-50 transition-all duration-300 backdrop-blur-md bg-slate-950/70 dark:bg-slate-950/70 border-b border-slate-800/60 dark:border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      
+      <!-- Brand -->
+      <a href="#hero" id="brand-logo" class="flex items-center gap-1.5 sm:gap-3 group shrink min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-sm sm:text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-200 shrink-0">
+          Y
+        </div>
+        <div class="flex flex-col justify-center min-w-0">
+          <span data-i18n="navNameBrand" class="font-bold text-xs sm:text-base lg:text-lg tracking-tight text-slate-100 dark:text-slate-100 group-hover:text-emerald-400 transition-colors whitespace-nowrap leading-tight">
+            Youssif <span class="text-emerald-400 font-normal">|</span> Novium Nodes
+          </span>
+          <span data-i18n="navRole" class="text-[10px] sm:text-xs text-slate-400 font-medium whitespace-nowrap leading-tight mt-0.5">Software Developer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links (Visible on large screens, cleanly collapsed on tablet and mobile) -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+        <a href="#hero" data-i18n="navHome" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 transition">Home</a>
+        <a href="#about" data-i18n="navAbout" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 transition">About</a>
+        <a href="#projects" data-i18n="navProjects" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 transition">Projects</a>
+        <a href="#services" data-i18n="navServices" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 transition">Services</a>
+        <a href="#process" data-i18n="navProcess" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 transition">Process</a>
+        <a href="#stack" data-i18n="navStack" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 transition">Stack</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 lg:gap-3 shrink-0">
+        <!-- Language Switcher (Modern Circular Toggle with Sliding Thumb) -->
+        <button id="langToggle" type="button" dir="ltr" aria-label="Toggle language between English and Arabic" class="relative h-9 p-1 rounded-full border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60 transition-colors duration-300 flex items-center gap-1 shadow-sm cursor-pointer select-none shrink-0">
+          <span id="langSliderThumb"></span>
+          <span id="langCircleEn" class="lang-circle active text-[11px] font-extrabold tracking-tight">EN</span>
+          <span id="langCircleAr" class="lang-circle inactive text-[12px] font-bold">ع</span>
+        </button>
+
+        <!-- Sound FX Toggle (Muted by default; click to enable) -->
+        <button id="soundToggle" type="button" aria-label="Toggle sound effects" title="Sound Effects (Currently Muted)" class="flex w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400 hover:bg-slate-800 text-slate-400 hover:text-emerald-400 transition items-center justify-center text-xs sm:text-sm shadow-sm cursor-pointer shrink-0 relative group">
+          <i id="soundIcon" class="fa-solid fa-volume-xmark text-slate-400"></i>
+          <span id="soundTooltip" class="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-900 border border-slate-700 text-slate-200 opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow-md z-30">Sound: OFF</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" aria-label="Toggle dark and light theme" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-slate-700 bg-slate-900/80 hover:border-emerald-400/60 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 transition flex items-center justify-center text-xs sm:text-sm shadow-sm shrink-0">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-300"></i>
+        </button>
+
+        <!-- CTA Button (Visible on wider desktop screens) -->
+        <a href="#contact" class="hidden xl:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold text-xs tracking-wide shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:scale-[1.02] active:scale-[0.98] transition">
+          <i class="fa-regular fa-paper-plane"></i>
+          <span data-i18n="navContactCTA">Contact Me</span>
+        </a>
+
+        <!-- Tablet & Mobile Menu Hamburger Button (Never cut off) -->
+        <button id="mobileMenuBtn" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation menu" class="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-emerald-400 flex items-center justify-center text-xs sm:text-sm shrink-0">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tablet & Mobile Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-b border-slate-800 bg-slate-950/95 px-6 py-4 space-y-3 shadow-xl backdrop-blur-xl">
+      <a href="#hero" data-i18n="navHome" class="mobile-nav-link block py-2 text-slate-300 hover:text-emerald-400 font-medium">Home</a>
+      <a href="#about" data-i18n="navAbout" class="mobile-nav-link block py-2 text-slate-300 hover:text-emerald-400 font-medium">About</a>
+      <a href="#projects" data-i18n="navProjects" class="mobile-nav-link block py-2 text-slate-300 hover:text-emerald-400 font-medium">Projects</a>
+      <a href="#services" data-i18n="navServices" class="mobile-nav-link block py-2 text-slate-300 hover:text-emerald-400 font-medium">Services</a>
+      <a href="#process" data-i18n="navProcess" class="mobile-nav-link block py-2 text-slate-300 hover:text-emerald-400 font-medium">Process</a>
+      <a href="#stack" data-i18n="navStack" class="mobile-nav-link block py-2 text-slate-300 hover:text-emerald-400 font-medium">Stack</a>
+      
+      <!-- Mobile Sound FX Quick Control -->
+      <div class="pt-3 pb-1 border-t border-slate-800/80 flex items-center justify-between">
+        <div class="flex items-center gap-2 text-xs text-slate-300 font-medium">
+          <i class="fa-solid fa-volume-high text-emerald-400"></i>
+          <span data-i18n="soundEffectsLabel">Sound Effects</span>
+        </div>
+        <button id="mobileSoundToggle" type="button" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-semibold text-slate-400 flex items-center gap-2 hover:border-emerald-500/50 transition cursor-pointer">
+          <i id="mobileSoundIcon" class="fa-solid fa-volume-xmark text-slate-400"></i>
+          <span id="mobileSoundText">Muted</span>
+        </button>
+      </div>
+
+      <div class="pt-2">
+        <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold text-sm shadow-md shadow-emerald-500/20">
+          <i class="fa-regular fa-paper-plane"></i>
+          <span data-i18n="navContactCTA">Contact Me</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative z-10 pt-20 pb-28 sm:pt-28 sm:pb-36 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+    
+    <!-- Floating Animated Name Badge -->
+    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/90 border border-slate-700/80 shadow-lg shadow-emerald-500/5 mb-8 hover:border-emerald-500/50 transition">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span data-i18n="heroBadge" class="text-xs sm:text-sm font-semibold tracking-wide text-slate-300">
+        Youssif — Software Developer @ Novium Nodes
+      </span>
+      <span data-i18n="heroStatus" class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Available</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-4xl leading-[1.15] mb-6">
+      <span data-i18n="heroHeadlinePrefix">I turn real-world problems into</span>
+      <span data-i18n="heroHeadlineSuffix" class="text-gradient"> functional digital products.</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p data-i18n="heroSubtitle" class="text-base sm:text-xl text-slate-400 max-w-2xl leading-relaxed mb-10">
+      From simple Landing Pages to web apps or complete management systems, I start by understanding the problem and operational flow, then transform it into a clear, usable solution.
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+      <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold text-sm tracking-wide shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-105 active:scale-95 transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-bolt"></i>
+        <span data-i18n="heroPrimaryCTA">Start Your Project</span>
+      </a>
+
+      <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-slate-700 bg-slate-900/60 hover:bg-slate-800 hover:border-slate-500 text-slate-200 font-semibold text-sm transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-code-branch text-emerald-400"></i>
+        <span data-i18n="heroSecondaryCTA">View My Work</span>
+      </a>
+    </div>
+
+    <!-- Quick Stats Strip -->
+    <div class="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-4xl pt-8 border-t border-slate-800/80">
+      <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/60 text-center">
+        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">Offline</div>
+        <div data-i18n="statOffline" class="text-xs text-slate-400 mt-1 font-medium">Offline-First Architectures</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/60 text-center">
+        <div data-i18n="statEnterpriseTitle" class="text-2xl sm:text-3xl font-extrabold text-cyan-400">Business</div>
+        <div data-i18n="statEnterprise" class="text-xs text-slate-400 mt-1 font-medium">Financial & Labor Logic</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/60 text-center">
+        <div data-i18n="statFullstackTitle" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">Full-Stack</div>
+        <div data-i18n="statFullstack" class="text-xs text-slate-400 mt-1 font-medium">Modern Web & Mobile</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/60 text-center">
+        <div data-i18n="statTeamTitle" class="text-2xl sm:text-3xl font-extrabold text-cyan-400">Novium</div>
+        <div data-i18n="statTeam" class="text-xs text-slate-400 mt-1 font-medium">Core Nodes Dev Team</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Continuous Horizontal Tech Stack Marquee -->
+  <div id="techMarquee" class="relative z-10 w-full overflow-hidden py-3 border-y border-slate-800/60 bg-slate-950/40 backdrop-blur-sm" aria-label="Key Technologies Marquee">
+    <div class="marquee-container w-full overflow-hidden">
+      <div class="marquee-track flex items-center gap-3">
+        <!-- Set 1 -->
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-js text-yellow-400 text-sm"></i>
+          <span>JavaScript (ES6+)</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-node text-emerald-500 text-sm"></i>
+          <span>Node.js</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-bolt text-emerald-400 text-sm"></i>
+          <span>Supabase</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-wind text-cyan-400 text-sm"></i>
+          <span>Tailwind CSS</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-database text-blue-400 text-sm"></i>
+          <span>PostgreSQL</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-server text-slate-300 text-sm"></i>
+          <span>Express</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-floppy-disk text-purple-400 text-sm"></i>
+          <span>Offline Architectures</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-key text-amber-400 text-sm"></i>
+          <span>RSA Licensing</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-github text-slate-200 text-sm"></i>
+          <span>GitHub CI/CD</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-arrows-split-up-and-left text-cyan-400 text-sm"></i>
+          <span>Capacitor Mobile</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-android text-emerald-400 text-sm"></i>
+          <span>Android Tooling</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-google text-red-400 text-sm"></i>
+          <span>Google OAuth</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-network-wired text-cyan-400 text-sm"></i>
+          <span>REST APIs</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <svg class="w-3.5 h-3.5 vercel-icon text-white dark:text-white" viewBox="0 0 1155 1000" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Vercel">
+            <path d="M577.344 0L1154.69 1000H0L577.344 0Z"/>
+          </svg>
+          <span>Vercel Edge</span>
+        </div>
+
+        <!-- Set 2 (Duplicate for Seamless Loop) -->
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-js text-yellow-400 text-sm"></i>
+          <span>JavaScript (ES6+)</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-node text-emerald-500 text-sm"></i>
+          <span>Node.js</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-bolt text-emerald-400 text-sm"></i>
+          <span>Supabase</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-wind text-cyan-400 text-sm"></i>
+          <span>Tailwind CSS</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-database text-blue-400 text-sm"></i>
+          <span>PostgreSQL</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-server text-slate-300 text-sm"></i>
+          <span>Express</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-floppy-disk text-purple-400 text-sm"></i>
+          <span>Offline Architectures</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-key text-amber-400 text-sm"></i>
+          <span>RSA Licensing</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-github text-slate-200 text-sm"></i>
+          <span>GitHub CI/CD</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-arrows-split-up-and-left text-cyan-400 text-sm"></i>
+          <span>Capacitor Mobile</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-android text-emerald-400 text-sm"></i>
+          <span>Android Tooling</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-brands fa-google text-red-400 text-sm"></i>
+          <span>Google OAuth</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <i class="fa-solid fa-network-wired text-cyan-400 text-sm"></i>
+          <span>REST APIs</span>
+        </div>
+        <div class="marquee-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 whitespace-nowrap transition hover:border-emerald-500/50">
+          <svg class="w-3.5 h-3.5 vercel-icon text-white dark:text-white" viewBox="0 0 1155 1000" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Vercel">
+            <path d="M577.344 0L1154.69 1000H0L577.344 0Z"/>
+          </svg>
+          <span>Vercel Edge</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Me Section ("About Me / نبذة عني") -->
+  <section id="about" class="relative z-10 py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Visual Avatar / Card -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="about-profile-card relative w-72 h-84 sm:w-80 sm:h-96 rounded-2xl p-1 bg-gradient-to-tr from-emerald-500 via-cyan-500 to-transparent shadow-2xl shadow-emerald-500/10 group">
+          <div class="about-profile-card-inner w-full h-full rounded-2xl bg-slate-900 p-6 flex flex-col justify-between items-center text-center overflow-hidden relative">
+            <div class="about-profile-overlay absolute inset-0 bg-gradient-to-b from-transparent via-slate-900/40 to-slate-950 pointer-events-none"></div>
+            
+            <!-- Avatar Icon Display -->
+            <div class="about-avatar-circle relative z-10 mt-6 w-28 h-28 rounded-full bg-slate-800 border-2 border-emerald-400/80 flex items-center justify-center text-4xl text-emerald-400 shadow-xl shadow-emerald-500/20 group-hover:scale-105 transition">
+              <i class="fa-solid fa-code"></i>
+              <span class="about-avatar-status absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-400 border-2 border-slate-900"></span>
+            </div>
+
+            <div class="relative z-10 my-4">
+              <h3 class="about-card-title text-2xl font-bold text-slate-100">Youssif Mohamed Sobhy</h3>
+              <p data-i18n="aboutCardTeam" class="about-card-badge inline-block px-3 py-0.5 rounded-full text-xs text-emerald-400 font-semibold tracking-wider uppercase mt-1">
+                Novium Nodes Core Team
+              </p>
+              <p data-i18n="aboutCardSpec" class="about-card-spec text-xs text-slate-400 mt-2">Specializing in Operational & Offline Systems</p>
+            </div>
+
+            <div class="about-card-divider relative z-10 w-full pt-4 border-t border-slate-800 grid grid-cols-2 gap-3 text-center">
+              <div><div class="text-sm font-bold text-slate-200">Web</div><div class="text-[10px] text-slate-400">Applications</div></div>
+              <div><div class="text-sm font-bold text-emerald-400">Offline</div><div class="text-[10px] text-slate-400">First Workflows</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio Content -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-regular fa-user"></i>
+          <span data-i18n="aboutTag">Behind the Code</span>
+        </div>
+        <h2 data-i18n="aboutTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-6">About Me</h2>
+        
+        <p data-i18n="aboutBio1" class="text-base sm:text-lg text-slate-300 leading-relaxed mb-6 font-normal">
+          I am Youssif, a software developer and part of the <strong>Novium Nodes</strong> team. Focused on transforming real ideas and real-world operational problems into practical digital products.
+        </p>
+        
+        <p data-i18n="aboutBio2" class="text-sm sm:text-base text-slate-400 leading-relaxed mb-8">
+          I build websites, web apps, and business systems with strong attention to user experience and technical infrastructure. My projects include customer-facing e-commerce interfaces and an offline-first construction management system with local data storage and JSON backup and restore.
+        </p>
+
+        <!-- Values Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-puzzle-piece text-xs"></i>
+            </div>
+            <div>
+              <div data-i18n="aboutV1Title" class="text-sm font-bold text-slate-200">Problem-First Thinking</div>
+              <div data-i18n="aboutV1Desc" class="text-xs text-slate-400 mt-0.5">Solving business workflows rather than blindly following hype.</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-shield text-xs"></i>
+            </div>
+            <div>
+              <div data-i18n="aboutV2Title" class="text-sm font-bold text-slate-200">Careful Data Handling</div>
+              <div data-i18n="aboutV2Desc" class="text-xs text-slate-400 mt-0.5">Careful data handling, backup and restore workflows, and security-conscious implementation.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glitch interactive companion showcase -->
+        <article class="glitch-showcase mt-6 p-5 sm:p-6 rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/10 via-slate-900/70 to-cyan-500/10 relative overflow-hidden">
+          <div class="absolute -top-12 -right-10 w-36 h-36 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex items-center gap-2 text-emerald-400 text-[11px] font-bold uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-robot"></i>
+              <span data-i18n="glitchShowcaseTag">Interactive UI Experiment</span>
+            </div>
+            <h3 data-i18n="glitchShowcaseTitle" class="text-lg sm:text-xl font-extrabold text-slate-100 mb-2">Meet Glitch — A Custom Digital Companion</h3>
+            <p data-i18n="glitchShowcaseDesc" class="text-sm text-slate-300 leading-relaxed mb-4">Glitch is a hand-built interactive character that adds personality to the portfolio through responsive reactions and small discoveries—not a static decoration.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex items-start gap-2 text-xs text-slate-300"><i class="fa-solid fa-eye text-emerald-400 mt-0.5"></i><span data-i18n="glitchFeature1">Tracks pointer movement and lets its eyes follow the cursor.</span></div>
+              <div class="flex items-start gap-2 text-xs text-slate-300"><i class="fa-solid fa-comments text-cyan-400 mt-0.5"></i><span data-i18n="glitchFeature2">Changes its mood and dialogue based on activity and the section being viewed.</span></div>
+              <div class="flex items-start gap-2 text-xs text-slate-300"><i class="fa-solid fa-wand-magic-sparkles text-fuchsia-400 mt-0.5"></i><span data-i18n="glitchFeature3">Includes interactive reactions, sound cues, particles, and celebration effects.</span></div>
+              <div class="flex items-start gap-2 text-xs text-slate-300"><i class="fa-solid fa-chart-line text-amber-400 mt-0.5"></i><span data-i18n="glitchFeature4">Has an optional stats panel with locally stored interaction counters, plus keyboard and touch support.</span></div>
+            </div>
+            <p data-i18n="glitchShowcaseHint" class="text-[11px] text-emerald-300/90 mt-4 font-semibold">Find Glitch in the bottom corner and interact with it.</p>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section id="projects" class="relative z-10 py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-briefcase"></i>
+          <span data-i18n="projectsTag">Selected Software Projects</span>
+        </div>
+        <h2 data-i18n="projectsTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight">Featured Projects</h2>
+      </div>
+      <p data-i18n="projectsDesc" class="text-sm sm:text-base text-slate-400 max-w-md">
+        Deep dive into fully engineered solutions built for real client workflows and heavy daily operations.
+      </p>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- Project 1: Sky Contracting -->
+      <article id="project-sky" class="tilt-card glass-card rounded-2xl border border-slate-800/80 bg-slate-900/70 p-6 sm:p-8 flex flex-col justify-between hover:border-emerald-500/50 transition-all duration-300 glow-effect relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-44 h-44 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-emerald-500/20 transition"></div>
+        
+        <div>
+          <!-- Header Bar -->
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span data-i18n="p1Badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">
+                Real Client System • Android Delivery
+              </span>
+              <div class="flex flex-wrap gap-1.5 mb-2" aria-label="Project delivery attributes">
+                <span data-i18n="skyBadgeApk" class="px-2 py-1 rounded-md bg-slate-800 text-slate-300 text-[10px] font-semibold">Android APK</span>
+                <span data-i18n="skyBadgeCapacitor" class="px-2 py-1 rounded-md bg-slate-800 text-slate-300 text-[10px] font-semibold">Capacitor</span>
+                <span data-i18n="skyBadgeOffline" class="px-2 py-1 rounded-md bg-slate-800 text-slate-300 text-[10px] font-semibold">Offline-First</span>
+                <span data-i18n="skyBadgeClient" class="px-2 py-1 rounded-md bg-slate-800 text-slate-300 text-[10px] font-semibold">Real Client System</span>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                <span data-i18n="p1Title">Sky Contracting</span>
+              </h3>
+              <p class="text-emerald-400 font-semibold text-sm mt-0.5" data-i18n="p1Subtitle">
+                Offline-First Construction Management System
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-emerald-400 text-xl shrink-0 group-hover:scale-110 transition">
+              <i class="fa-solid fa-hard-hat"></i>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p data-i18n="p1Desc" class="text-slate-300 text-sm leading-relaxed mb-6">
+            A workforce and financial management system for construction operations, bringing together worker records, daily attendance, wages and advances, site expenses, incoming payments, and project-level financial summaries.
+          </p>
+          <p data-i18n="p1DemoNote" class="text-[11px] leading-relaxed text-slate-500 mb-6 border-l-2 border-emerald-500/40 pl-3">
+            The public version is a generalized demo of a real client system delivered as an Android APK. Client identity, production data, and activation tools are excluded.
+          </p>
+
+          <!-- Core Highlights List -->
+          <div class="space-y-3 mb-6 bg-slate-950/50 p-4 rounded-xl border border-slate-800/60">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2 mb-2">
+              <i class="fa-solid fa-star text-emerald-400"></i>
+              <span data-i18n="coreHighlights">Architectural Highlights</span>
+            </div>
+            <div class="flex items-start gap-2.5 text-xs text-slate-300">
+              <i class="fa-solid fa-check text-emerald-400 mt-0.5 shrink-0"></i>
+              <span data-i18n="p1H1"><strong>Workforce Management:</strong> Worker records, professions, daily attendance, teams, and site allocation.</span>
+            </div>
+            <div class="flex items-start gap-2.5 text-xs text-slate-300">
+              <i class="fa-solid fa-shield-halved text-emerald-400 mt-0.5 shrink-0"></i>
+              <span data-i18n="p1H2"><strong>Wages & Worker Dues:</strong> Daily wage calculations, incentives, advances, and net dues.</span>
+            </div>
+            <div class="flex items-start gap-2.5 text-xs text-slate-300">
+              <i class="fa-solid fa-file-export text-emerald-400 mt-0.5 shrink-0"></i>
+              <span data-i18n="p1H3"><strong>Site Financial Tracking:</strong> Site expenses, company payments, and project financial summaries.</span>
+            </div>
+            <div class="flex items-start gap-2.5 text-xs text-slate-300">
+              <i class="fa-solid fa-mobile-screen-button text-emerald-400 mt-0.5 shrink-0"></i>
+              <span data-i18n="p1H4"><strong>Local Data & Backup:</strong> Browser LocalStorage with JSON backup and restore workflows.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags & Actions -->
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            <span data-i18n="tagVanilla" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Vanilla JS</span>
+            <span data-i18n="tagLocalStorage" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">LocalStorage</span>
+            <span data-i18n="tagJsonBackup" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">JSON Backup</span>
+            <span data-i18n="tagWorkforce" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Workforce Management</span>
+            <span data-i18n="tagFinancialTracking" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Financial Tracking</span>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-800/80 flex-wrap gap-2.5">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <a href="https://sky-contracting-portfolio-demo.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-emerald-live inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 hover:text-emerald-200 border border-emerald-500/35 text-xs font-bold transition group/lbtn shadow-sm">
+                <span data-i18n="p1LiveLink">Live Demo</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] group-hover/lbtn:translate-x-0.5 group-hover/lbtn:-translate-y-0.5 transition-transform"></i>
+              </a>
+              <button onclick="openProjectModal('sky')" class="text-xs font-bold text-slate-300 hover:text-emerald-300 flex items-center gap-1.5 transition group/btn py-1">
+                <span data-i18n="btnViewSpecs">View Architecture Specs</span>
+                <i class="fa-solid fa-arrow-right text-[10px] group-hover/btn:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+            <span data-i18n="p1LiveStatus" class="text-[11px] text-slate-500 font-mono">Portfolio Demo • Vercel</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2: Elferida Store -->
+      <article id="project-elferida" class="tilt-card glass-card rounded-2xl border border-slate-800/80 bg-slate-900/70 p-6 sm:p-8 flex flex-col justify-between hover:border-cyan-500/50 transition-all duration-300 glow-effect relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-44 h-44 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition"></div>
+        
+        <div>
+          <!-- Header Bar -->
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span data-i18n="p2Badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-2">
+                Full-Stack Web Platform
+              </span>
+              <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                <span data-i18n="p2Title">Elferida Store</span>
+                <span data-i18n="p2TitleAr" class="text-xs font-cairo px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">خيوط الفريدة</span>
+              </h3>
+              <p class="text-cyan-400 font-semibold text-sm mt-0.5" data-i18n="p2Subtitle">
+                E-Commerce & Inventory Management Platform
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-cyan-400 text-xl shrink-0 group-hover:scale-110 transition">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p data-i18n="p2Desc" class="text-slate-300 text-sm leading-relaxed mb-6">
+            A complete e-commerce platform for handmade items and crochet supplies, combining a mobile-first catalog for customers with a secured admin dashboard for inventory control.
+          </p>
+
+          <!-- Core Highlights List -->
+          <div class="space-y-3 mb-6 bg-slate-950/50 p-4 rounded-xl border border-slate-800/60">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2 mb-2">
+              <i class="fa-solid fa-star text-cyan-400"></i>
+              <span data-i18n="coreHighlights">Architectural Highlights</span>
+            </div>
+            <div class="flex items-start gap-2.5 text-xs text-slate-300">
+              <i class="fa-solid fa-magnifying-glass text-cyan-400 mt-0.5 shrink-0"></i>
+              <span data-i18n="p2H1"><strong>Fast Catalog Storefront:</strong> Multi-filter & dynamic search engine with instant responsive category switching.</span>
+            </div>
+            <div class="flex items-start gap-2.5 text-xs text-slate-300">
+              <i class="fa-brands fa-whatsapp text-emerald-400 mt-0.5 shrink-0"></i>
+              <span data-i18n="p2H2"><strong>WhatsApp Commerce:</strong> Instant direct customer ordering with automatic cart compilation.</span>
+            </div>
+            <div class="flex items-start gap-2.5 text-xs text-slate-300">
+              <i class="fa-solid fa-boxes-stacked text-cyan-400 mt-0.5 shrink-0"></i>
+              <span data-i18n="p2H3"><strong>Admin Dashboard:</strong> Full catalog CRUD, physical storage shelf codes, and cloud image uploads.</span>
+            </div>
+            <div class="flex items-start gap-2.5 text-xs text-slate-300">
+              <i class="fa-solid fa-lock text-cyan-400 mt-0.5 shrink-0"></i>
+              <span data-i18n="p2H4"><strong>Secure Backend:</strong> Supabase Auth, Google OAuth, Row-Level Security, and Storage Buckets.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags & Actions -->
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            <span data-i18n="tagVanilla" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Vanilla JS</span>
+            <span data-i18n="tagSupabase" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Supabase</span>
+            <span data-i18n="tagGoogleOAuth" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Google OAuth</span>
+            <span data-i18n="tagRestAPIs" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">REST APIs</span>
+            <span data-i18n="tagSupabaseStorage" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Supabase Storage</span>
+            <span data-i18n="tagWhatsAppCommerce" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">WhatsApp Commerce</span>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-800/80 flex-wrap gap-2.5">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <a href="https://elferida-store.github.io/elferida.store" target="_blank" rel="noopener noreferrer" class="btn-cyan-live inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 hover:text-cyan-200 border border-cyan-500/35 text-xs font-bold transition group/lbtn shadow-sm">
+                <span data-i18n="p2LiveLink">Visit Live Store</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] group-hover/lbtn:translate-x-0.5 group-hover/lbtn:-translate-y-0.5 transition-transform"></i>
+              </a>
+              <button onclick="openProjectModal('elferida')" class="text-xs font-bold text-slate-300 hover:text-cyan-300 flex items-center gap-1.5 transition group/btn py-1">
+                <span data-i18n="btnViewSpecs">View Architecture Specs</span>
+                <i class="fa-solid fa-arrow-right text-[10px] group-hover/btn:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+            <span data-i18n="p2LiveBackend" class="text-[11px] text-slate-500 font-mono">Live Supabase Backend</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Services Section ("What I Build / ماذا أبني؟") -->
+  <section id="services" class="relative z-10 py-24 bg-slate-900/40 border-y border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-cube"></i>
+          <span data-i18n="servicesTag">High Impact Engineering</span>
+        </div>
+        <h2 data-i18n="servicesTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">What I Build</h2>
+        <p data-i18n="servicesSubtitle" class="text-slate-400 text-sm sm:text-base">
+          Crafting bespoke digital assets engineered for user retention, clean data modeling, and robust uptime.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Service 1 -->
+        <div class="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1 glow-effect flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mb-6">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3 data-i18n="s1Title" class="text-xl font-bold text-slate-100 mb-3">Websites & Landing Pages</h3>
+            <p data-i18n="s1Desc" class="text-slate-400 text-sm leading-relaxed mb-6">
+              Responsive, high-converting showcase landing pages designed with strict attention to speed, visual aesthetics, and mobile ergonomics.
+            </p>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n="s1F1">Performance-conscious implementation</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n="s1F2">Smooth interactive animations</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n="s1F3">Conversion-focused layouts</span></li>
+          </ul>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1 glow-effect flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl mb-6">
+              <i class="fa-solid fa-desktop"></i>
+            </div>
+            <h3 data-i18n="s2Title" class="text-xl font-bold text-slate-100 mb-3">Web Applications</h3>
+            <p data-i18n="s2Desc" class="text-slate-400 text-sm leading-relaxed mb-6">
+              Custom interactive web applications tailored to business logic, user auth, dynamic databases, and frictionless admin control.
+            </p>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> <span data-i18n="s2F1">Real-time database sync</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> <span data-i18n="s2F2">Secure role-based permissions</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> <span data-i18n="s2F3">Dynamic search & filters</span></li>
+          </ul>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1 glow-effect flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mb-6">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <h3 data-i18n="s3Title" class="text-xl font-bold text-slate-100 mb-3">Business Systems</h3>
+            <p data-i18n="s3Desc" class="text-slate-400 text-sm leading-relaxed mb-6">
+              Tailored enterprise management systems with reports, export pipelines, and offline-first capabilities built for rugged workflows.
+            </p>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n="s3F1">Offline-first workflows where needed</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n="s3F2">Financial & Shift calculations</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <span data-i18n="s3F3">Excel & PDF automated reports</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Process Section ("How I Work / كيف أعمل؟") -->
+  <section id="process" class="relative z-10 py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3">
+        <i class="fa-solid fa-route"></i>
+        <span data-i18n="processTag">Systematic Methodology</span>
+      </div>
+      <h2 data-i18n="processTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">How I Work</h2>
+      <p data-i18n="processSubtitle" class="text-slate-400 text-sm sm:text-base">
+        A structured, reliable 6-phase engineering lifecycle with defined steps from requirements to delivery.
+      </p>
+    </div>
+
+    <!-- 6-Step Interactive Process Timeline -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      
+      <!-- Step 1 -->
+      <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-all duration-200 group relative">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-2xl font-black text-emerald-400/50 group-hover:text-emerald-400 transition">01</span>
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 text-sm">
+            <i class="fa-solid fa-ear-listen"></i>
+          </div>
+        </div>
+        <h3 data-i18n="step1Title" class="text-lg font-bold text-slate-100 mb-2">Understand</h3>
+        <p data-i18n="step1Desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Deep discovery of the real-world operational bottleneck, target users, constraints, and business goals before writing a single line of code.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-all duration-200 group relative">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-2xl font-black text-emerald-400/50 group-hover:text-emerald-400 transition">02</span>
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 text-sm">
+            <i class="fa-solid fa-compass-drafting"></i>
+          </div>
+        </div>
+        <h3 data-i18n="step2Title" class="text-lg font-bold text-slate-100 mb-2">Plan</h3>
+        <p data-i18n="step2Desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Structuring data schemas, permissions, storage strategy (offline vs cloud), shift steps, and mathematical accounting engines.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-all duration-200 group relative">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-2xl font-black text-emerald-400/50 group-hover:text-emerald-400 transition">03</span>
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 text-sm">
+            <i class="fa-solid fa-pen-ruler"></i>
+          </div>
+        </div>
+        <h3 data-i18n="step3Title" class="text-lg font-bold text-slate-100 mb-2">Design</h3>
+        <p data-i18n="step3Desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Building intuitive, high-contrast, responsive interfaces designed specifically for field operators and managers under heavy use.
+        </p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition-all duration-200 group relative">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-2xl font-black text-cyan-400/50 group-hover:text-cyan-400 transition">04</span>
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 text-sm">
+            <i class="fa-solid fa-terminal"></i>
+          </div>
+        </div>
+        <h3 data-i18n="step4Title" class="text-lg font-bold text-slate-100 mb-2">Develop</h3>
+        <p data-i18n="step4Desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Clean modular engineering in ES6+, strict offline state sync, secure tokenization, and cross-platform Capacitor compilation.
+        </p>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition-all duration-200 group relative">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-2xl font-black text-cyan-400/50 group-hover:text-cyan-400 transition">05</span>
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 text-sm">
+            <i class="fa-solid fa-vial-circle-check"></i>
+          </div>
+        </div>
+        <h3 data-i18n="step5Title" class="text-lg font-bold text-slate-100 mb-2">Test</h3>
+        <p data-i18n="step5Desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Rigorous edge-case stress testing: offline disconnection cycles, data integrity verification, and stress-testing math calculations.
+        </p>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition-all duration-200 group relative">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-2xl font-black text-cyan-400/50 group-hover:text-cyan-400 transition">06</span>
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 text-sm">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+        </div>
+        <h3 data-i18n="step6Title" class="text-lg font-bold text-slate-100 mb-2">Deploy</h3>
+        <p data-i18n="step6Desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Production delivery via Android APKs, desktop bundles, or web hosting with operational handover and automated backup protocols.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Callout Quote Card -->
+    <div class="process-callout p-8 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-slate-900/80 border border-emerald-500/30 text-center relative overflow-hidden">
+      <div class="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 mx-auto mb-4">
+        <i class="fa-solid fa-quote-left text-lg"></i>
+      </div>
+      <blockquote data-i18n="calloutQuote" class="text-base sm:text-lg text-slate-200 max-w-3xl mx-auto italic font-medium leading-relaxed">
+        "At every step, I focus on more than just appearance—I care about data, logic, permissions, and system flow so the solution truly fits the problem."
+      </blockquote>
+      <div data-i18n="calloutAuthor" class="mt-4 text-xs font-bold uppercase tracking-wider text-emerald-400">
+        — Youssif <span class="text-slate-400 font-normal">| Novium Nodes Engineering Philosophy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Stack Section ("Tech Stack / التقنيات") -->
+  <section id="stack" class="relative z-10 py-24 bg-slate-900/30 border-t border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-layer-group"></i>
+          <span data-i18n="stackTag">Modern Toolkit</span>
+        </div>
+        <h2 data-i18n="stackTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Tech Stack & Tools</h2>
+        <p data-i18n="stackSubtitle" class="text-slate-400 text-sm sm:text-base">
+          Tools selected and applied across the projects shown below.
+        </p>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <button onclick="filterStack('all')" class="stack-filter-btn active px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-slate-950 transition shadow-sm" data-filter="all" data-i18n="filterAll">All</button>
+          <button onclick="filterStack('frontend')" class="stack-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-filter="frontend" data-i18n="filterFrontend">Frontend</button>
+          <button onclick="filterStack('backend')" class="stack-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-filter="backend" data-i18n="filterBackend">Backend & Data</button>
+          <button onclick="filterStack('security')" class="stack-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-filter="security" data-i18n="filterSecurity">Auth & Security</button>
+          <button onclick="filterStack('tooling')" class="stack-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-filter="tooling" data-i18n="filterTooling">Tooling & Deploy</button>
+        </div>
+      </div>
+
+      <!-- Badges Grid -->
+      <div id="stackGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+        
+        <!-- Frontend -->
+<div class="stack-item frontend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-brands fa-css3-alt text-blue-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">CSS3</span>
+          <span data-i18n="stackSubCss" class="text-[10px] text-slate-500 font-medium">Animations & Grid</span>
+        </div>
+        <div class="stack-item frontend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-brands fa-js text-yellow-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">JavaScript (ES6+)</span>
+          <span data-i18n="stackSubJs" class="text-[10px] text-slate-500 font-medium">Vanilla Core Logic</span>
+        </div>
+        <div class="stack-item frontend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-wind text-cyan-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Tailwind CSS</span>
+          <span data-i18n="stackSubTailwind" class="text-[10px] text-slate-500 font-medium">Modern Utility UI</span>
+        </div>
+        <div class="stack-item frontend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-mobile-screen text-emerald-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Responsive Design</span>
+          <span data-i18n="stackSubResponsive" class="text-[10px] text-slate-500 font-medium">Mobile-First Layouts</span>
+        </div>
+
+        <!-- Backend & Data -->
+        <div class="stack-item backend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-brands fa-node text-emerald-500 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Node.js</span>
+          <span data-i18n="stackSubNode" class="text-[10px] text-slate-500 font-medium">Runtime Backend</span>
+        </div>
+        <div class="stack-item backend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-server text-slate-300 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Express</span>
+          <span data-i18n="stackSubExpress" class="text-[10px] text-slate-500 font-medium">REST API Services</span>
+        </div>
+        <div class="stack-item backend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-bolt text-emerald-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Supabase</span>
+          <span data-i18n="stackSubSupabase" class="text-[10px] text-slate-500 font-medium">Postgres & Realtime</span>
+        </div>
+        <div class="stack-item backend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-database text-blue-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">PostgreSQL</span>
+          <span data-i18n="stackSubPostgres" class="text-[10px] text-slate-500 font-medium">Relational Queries</span>
+        </div>
+        <div class="stack-item backend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-network-wired text-cyan-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">REST APIs</span>
+          <span data-i18n="stackSubRest" class="text-[10px] text-slate-500 font-medium">Endpoint Integration</span>
+        </div>
+        <div class="stack-item backend p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-diagram-project text-amber-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Database Design</span>
+          <span data-i18n="stackSubDb" class="text-[10px] text-slate-500 font-medium">Schema Normalization</span>
+        </div>
+
+        <!-- Auth & Security -->
+        <div class="stack-item security p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-brands fa-google text-red-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Google OAuth</span>
+          <span data-i18n="stackSubGoogle" class="text-[10px] text-slate-500 font-medium">Single Sign-On</span>
+        </div>
+        <div class="stack-item security p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-emerald-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Supabase Auth</span>
+          <span data-i18n="stackSubAuth" class="text-[10px] text-slate-500 font-medium">JWT & Session State</span>
+        </div>
+        <div class="stack-item security p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-user-lock text-cyan-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Access Control</span>
+          <span data-i18n="stackSubRbac" class="text-[10px] text-slate-500 font-medium">RBAC Security Rules</span>
+        </div>
+        <div class="stack-item security p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-key text-amber-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">RSA Licensing</span>
+          <span data-i18n="stackSubRsa" class="text-[10px] text-slate-500 font-medium">Offline Key Engine</span>
+          <span data-i18n="stackSkyProject" class="text-[9px] text-emerald-400 font-semibold">Sky Contracting</span>
+        </div>
+
+        <!-- Tooling & Deploy -->
+<div class="stack-item tooling p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-brands fa-github text-slate-100 dark:text-slate-100 github-icon text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">GitHub</span>
+          <span data-i18n="stackSubGithub" class="text-[10px] text-slate-500 font-medium">Remote Repos & CI/CD</span>
+        </div>
+        <div class="stack-item tooling p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <svg class="w-6 h-6 vercel-icon text-white dark:text-white" viewBox="0 0 1155 1000" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Vercel">
+            <path d="M577.344 0L1154.69 1000H0L577.344 0Z"/>
+          </svg>
+          <span class="text-xs font-bold text-slate-200">Vercel</span>
+          <span data-i18n="stackSubVercel" class="text-[10px] text-slate-500 font-medium">Edge Deployment</span>
+        </div>
+        <div class="stack-item tooling p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-arrows-split-up-and-left text-cyan-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Capacitor</span>
+          <span data-i18n="stackSubCapacitor" class="text-[10px] text-slate-500 font-medium">Hybrid Mobile Runtimes</span>
+          <span data-i18n="stackSkyProject" class="text-[9px] text-emerald-400 font-semibold">Sky Contracting</span>
+        </div>
+        <div class="stack-item tooling p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-brands fa-android text-emerald-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">Android Tooling</span>
+          <span data-i18n="stackSubAndroid" class="text-[10px] text-slate-500 font-medium">APK Build Pipelines</span>
+          <span data-i18n="stackSkyProject" class="text-[9px] text-emerald-400 font-semibold">Sky Contracting</span>
+        </div>
+        <div class="stack-item tooling p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 hover:scale-105 transition duration-200 text-center flex flex-col items-center gap-2">
+          <i class="fa-solid fa-floppy-disk text-purple-400 text-2xl"></i>
+          <span class="text-xs font-bold text-slate-200">LocalStorage</span>
+          <span data-i18n="stackSubStorage" class="text-[10px] text-slate-500 font-medium">Instant State Engine</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials are intentionally hidden until verified client feedback is supplied. -->
+  <section id="testimonials" class="relative z-10 py-20 border-t border-slate-800/60" hidden aria-labelledby="testimonialsTitle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="testimonialsTitle" data-i18n="testimonialsTitle" class="text-3xl font-extrabold text-center mb-10">Client Feedback</h2>
+      <div id="testimonialsList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Contact & Call To Action Section -->
+  <section id="contact" class="relative z-10 py-24 bg-slate-900/50 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span data-i18n="contactTag">Let's Connect</span>
+        </div>
+        <h2 data-i18n="contactTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Have a project in mind?</h2>
+        <p data-i18n="contactSubtitle" class="text-slate-400 text-sm sm:text-base">
+          Let's discuss your operational challenges, system requirements, or web project. I aim to keep communication clear and responsive.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Direct Quick Actions (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-2" data-i18n="directChannelsTitle">
+            Direct Quick Actions
+          </div>
+
+          <!-- WhatsApp -->
+          <a id="whatsappDirectLink" href="#contact" data-contact="whatsapp" aria-label="Open WhatsApp contact" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition-all flex items-center justify-between group glow-effect">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl group-hover:scale-110 transition">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <div data-i18n="contactWhatsAppTitle" class="text-xs text-slate-400 font-medium">WhatsApp Direct Chat</div>
+                <div data-i18n="contactWhatsAppAction" class="text-base font-bold text-slate-100 group-hover:text-emerald-400 transition">Open WhatsApp</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-emerald-400 transition text-sm"></i>
+          </a>
+
+          <!-- Email -->
+          <a id="emailDirectLink" href="#contact" data-contact="email" aria-label="Open email contact" class="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 transition-all flex items-center justify-between group glow-effect">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl group-hover:scale-110 transition">
+                <i class="fa-regular fa-envelope"></i>
+              </div>
+              <div>
+                <div data-i18n="contactEmailTitle" class="text-xs text-slate-400 font-medium">Direct Email</div>
+                <div data-i18n="contactEmailAction" class="text-base font-bold text-slate-100 group-hover:text-cyan-400 transition">Send an email</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-cyan-400 transition text-sm"></i>
+          </a>
+
+          <!-- Novium Nodes Team -->
+          <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400 text-xl">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <div data-i18n="contactTeamTitle" class="text-xs text-slate-400 font-medium">Development Team</div>
+                <div class="text-base font-bold text-slate-100">Novium Nodes</div>
+              </div>
+            </div>
+            <span data-i18n="contactTeamStatus" class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold">Active</span>
+          </div>
+
+        </div>
+
+        <!-- Interactive Contact Form (7 cols) -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+              <span class="text-sm font-bold text-slate-200" data-i18n="formTitle">Contact via WhatsApp</span>
+              <span class="text-xs text-emerald-400 font-medium flex items-center gap-1">
+                <i class="fa-solid fa-bolt"></i> <span data-i18n="formRouting">Instant routing</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactName" class="block text-xs font-semibold text-slate-400 mb-1" data-i18n="formName">Your Name *</label>
+                <input type="text" id="contactName" required placeholder="e.g. Sarah Connor" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-400 focus:outline-none text-sm text-slate-100 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="contactService" class="block text-xs font-semibold text-slate-400 mb-1" data-i18n="formService">Project Type</label>
+              <select id="contactService" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-400 focus:outline-none text-sm text-slate-300 transition">
+                <option data-i18n="optEnterprise" value="Enterprise Business System / Offline App">Enterprise Business System / Offline App</option>
+                <option data-i18n="optFullstack" value="Full-Stack Web Application">Full-Stack Web Application</option>
+                <option data-i18n="optEcommerce" value="E-Commerce & Inventory Platform">E-Commerce & Inventory Platform</option>
+                <option data-i18n="optLanding" value="Landing Page & Branding Showcase">Landing Page & Branding Showcase</option>
+                <option data-i18n="optOther" value="Other Consulting / Collaboration">Other Consulting / Collaboration</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contactMessage" class="block text-xs font-semibold text-slate-400 mb-1" data-i18n="formMessage">Project Details & Objectives *</label>
+              <textarea id="contactMessage" required rows="4" placeholder="Briefly describe what you are trying to solve or build..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-400 focus:outline-none text-sm text-slate-100 transition"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+              <button id="contactSubmitBtn" type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold text-xs tracking-wide shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:scale-[1.02] active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span data-i18n="formSubmit">Continue on WhatsApp</span>
+              </button>
+            </div>
+
+            <div id="formSuccessAlert" data-i18n="formSuccessAlert" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs text-center font-medium">
+              Your WhatsApp message is ready.
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-slate-900 bg-slate-950 text-slate-500 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span data-i18n="footerName" class="font-bold text-slate-300">Youssif</span>
+        <span>•</span>
+        <span data-i18n="footerTeam">Novium Nodes Development Team</span>
+      </div>
+      <div>
+        <span data-i18n="footerCraft">Crafted with precision • Dual EN/AR & Dark/Light</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalDialogTitle" aria-hidden="true" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalContent">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sound FX Status Toast Notification -->
+  <div id="soundToast" class="fixed bottom-22 right-5 sm:bottom-24 sm:right-6 rtl:right-auto rtl:left-5 sm:rtl:left-6 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300 ease-out flex items-center gap-3 px-4 py-3 rounded-2xl border border-emerald-500/50 bg-slate-900/95 text-slate-100 shadow-2xl backdrop-blur-lg text-xs font-semibold select-none">
+    <div id="soundToastBadge" class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      <i id="soundToastIcon" class="fa-solid fa-volume-high text-xs"></i>
+    </div>
+    <div>
+      <div id="soundToastTitle" class="text-xs font-bold text-slate-100">Sound Effects Active</div>
+      <div id="soundToastDesc" class="text-[11px] text-slate-400 font-normal">Hover and click micro-interactions enabled</div>
+    </div>
+  </div>
+
+  <!-- Interactive Digital Mascot: Glitch (Easter Egg Companion) -->
+  <aside id="glitchContainer" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 rtl:right-auto rtl:left-5 sm:rtl:left-6 z-40 select-none pointer-events-auto opacity-0 scale-90 transition-all duration-500 ease-out" aria-label="Digital Companion Glitch">
+    <button id="glitchHideBtn" type="button" aria-label="Hide Glitch companion" class="absolute -top-3 -right-2 z-50 w-7 h-7 rounded-full bg-slate-800 border border-slate-600 text-slate-200 text-xs" title="Hide Glitch">×</button>
+    
+    <!-- Eye-Attractor Particles Emitter Container (Entrance & Ambient Sparks) -->
+    <div id="glitchAttractorContainer" class="pointer-events-none absolute inset-0 overflow-visible z-20" aria-hidden="true"></div>
+
+    <!-- Beacon Pulse Ripple Container -->
+    <div id="glitchBeaconContainer" class="pointer-events-none absolute inset-0 overflow-visible -z-10" aria-hidden="true"></div>
+
+    <!-- Confetti Particles Emitter Container for Celebrations -->
+    <div id="glitchConfettiContainer" class="pointer-events-none absolute inset-0 overflow-visible z-50" aria-hidden="true"></div>
+
+    <!-- Compact Speech Bubble (hidden until clicked) -->
+    <div id="glitchSpeechBubble" role="dialog" aria-modal="false" aria-labelledby="glitchBubbleTitle" aria-describedby="glitchBubbleText" aria-hidden="true" class="absolute bottom-full right-0 rtl:right-auto rtl:left-0 mb-3.5 w-64 sm:w-72 max-w-[calc(100vw-2.5rem)] bg-slate-900/95 border border-emerald-500/40 backdrop-blur-md rounded-2xl p-4 shadow-[0_12px_32px_-4px_rgba(0,0,0,0.6),0_0_18px_rgba(16,185,129,0.18)] opacity-0 pointer-events-none scale-95 origin-bottom-right rtl:origin-bottom-left transition-all duration-300 ease-out z-50">
+      
+      <!-- Speech Bubble Header Bar -->
+      <div id="glitchBubbleHeader" class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800 text-[11px] font-semibold text-slate-400">
+        <div class="flex items-center gap-1.5 text-emerald-400 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="glitchBubbleTitle" class="tracking-wider uppercase font-mono text-[10px] shrink-0">GLITCH</span>
+          <!-- Dynamic Mood Status Badge (Click for Easter Egg Telemetry Stats) -->
+          <button id="glitchMoodBadge" type="button" role="button" title="Click for Glitch Diagnostics & Telemetry 📊" aria-label="Glitch status: Active. Click for Diagnostics" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-mono transition-all duration-300 border bg-emerald-500/15 border-emerald-500/30 text-emerald-400 select-none cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-emerald-400">
+            <span id="glitchMoodIcon" aria-hidden="true" class="inline-block">⚡</span>
+            <span id="glitchMoodText" class="uppercase font-semibold tracking-wider text-[8.5px]">ACTIVE</span>
+          </button>
+        </div>
+        <button id="glitchCloseBtn" type="button" aria-label="Close Glitch message dialog" title="Close" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 flex items-center justify-center text-xs transition cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Dialogue text -->
+      <p id="glitchBubbleText" class="text-xs sm:text-[13px] leading-relaxed text-slate-200 font-medium mb-3">
+        Hi, I’m Glitch 👋<br>
+        <span class="text-emerald-400 font-semibold">Do you need to contact Youssif?</span>
+      </p>
+
+      <!-- Action & Next Tip Row -->
+      <div class="flex items-center gap-2">
+        <button id="glitchNextBtn" type="button" aria-label="Next tip from Glitch" title="Next tip from Glitch 💡" class="shrink-0 flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-emerald-400 hover:text-emerald-300 font-mono text-[10.5px] border border-emerald-500/25 hover:border-emerald-500/50 transition cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-emerald-400">
+          <span class="text-xs select-none">💡</span>
+          <span id="glitchNextText" class="text-[9px] font-semibold tracking-wider uppercase select-none">TIP</span>
+        </button>
+        <button id="glitchActionBtn" type="button" aria-label="Contact Youssif - Jump to contact form" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-md hover:shadow-emerald-500/30 cursor-pointer active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 min-w-0">
+          <span id="glitchActionText" class="truncate">Contact Youssif →</span>
+        </button>
+      </div>
+
+      <!-- Bubble speech tail pointer -->
+      <div id="glitchBubbleTail" class="absolute -bottom-1.5 right-5 rtl:right-auto rtl:left-5 w-3 h-3 bg-slate-900 border-r border-b border-emerald-500/40 transform rotate-45"></div>
+    </div>
+
+    <!-- Glitch Telemetry & Gamification Stats Card (Easter Egg Modal) -->
+    <div id="glitchStatsModal" role="dialog" aria-modal="true" aria-labelledby="glitchStatsTitle" aria-hidden="true" class="absolute bottom-full right-0 rtl:right-auto rtl:left-0 mb-3.5 w-76 sm:w-80 max-w-[calc(100vw-2.5rem)] bg-slate-900/98 border border-emerald-500/50 backdrop-blur-xl rounded-2xl p-4 shadow-[0_16px_40px_-6px_rgba(0,0,0,0.7),0_0_24px_rgba(16,185,129,0.25)] opacity-0 pointer-events-none scale-95 origin-bottom-right rtl:origin-bottom-left transition-all duration-300 ease-out z-50">
+      
+      <!-- Stats Header -->
+      <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800 text-[11px] font-semibold text-slate-300">
+        <div class="flex items-center gap-1.5 text-emerald-400 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="glitchStatsTitle" class="tracking-wider uppercase font-mono text-[10px] font-bold shrink-0">GLITCH TELEMETRY</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[8px] font-mono">v2.6</span>
+        </div>
+        <button id="glitchStatsCloseBtn" type="button" aria-label="Close Glitch Stats" title="Close" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 flex items-center justify-center text-xs transition cursor-pointer shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-emerald-400">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Companion Rank & Gamification Card -->
+      <div class="mb-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-emerald-500/25 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="glitchRankIcon" class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-sm shadow-inner text-emerald-400 shrink-0">
+            🎖️
+          </div>
+          <div class="min-w-0">
+            <div id="glitchRankLabel" class="text-[9px] font-mono text-emerald-400/80 uppercase tracking-wider">Companion Rank</div>
+            <div id="glitchRankValue" class="text-xs font-bold text-slate-100 font-mono truncate">Digital Apprentice</div>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="glitchLevelLabel" class="text-[9px] font-mono text-slate-400 uppercase">Tier</div>
+          <div id="glitchLevelValue" class="text-xs font-bold text-emerald-400 font-mono">LVL 2</div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 gap-2 mb-2.5 text-[11px] font-mono">
+        <!-- Total Interactions -->
+        <div class="p-2 rounded-lg bg-slate-950/60 border border-slate-800/80">
+          <div class="text-[9px] text-slate-400 uppercase flex items-center gap-1">
+            <span>🖱️</span> <span id="statLabelInteractions">Interactions</span>
+          </div>
+          <div id="statValueInteractions" class="text-sm font-bold text-emerald-400 mt-0.5">0</div>
+        </div>
+
+        <!-- Favorite Section -->
+        <div class="p-2 rounded-lg bg-slate-950/60 border border-slate-800/80">
+          <div class="text-[9px] text-slate-400 uppercase flex items-center gap-1">
+            <span>⭐</span> <span id="statLabelFavSection">Favorite Zone</span>
+          </div>
+          <div id="statValueFavSection" class="text-xs font-bold text-slate-200 mt-0.5 truncate">Hero</div>
+        </div>
+
+        <!-- Glitches Survived -->
+        <div class="p-2 rounded-lg bg-slate-950/60 border border-slate-800/80">
+          <div class="text-[9px] text-slate-400 uppercase flex items-center gap-1">
+            <span>👾</span> <span id="statLabelGlitches">Glitches</span>
+          </div>
+          <div id="statValueGlitches" class="text-sm font-bold text-fuchsia-400 mt-0.5">0</div>
+        </div>
+
+        <!-- Session Uptime -->
+        <div class="p-2 rounded-lg bg-slate-950/60 border border-slate-800/80">
+          <div class="text-[9px] text-slate-400 uppercase flex items-center gap-1">
+            <span>⏱️</span> <span id="statLabelUptime">Session</span>
+          </div>
+          <div id="statValueUptime" class="text-xs font-bold text-cyan-400 mt-0.5">0m 0s</div>
+        </div>
+      </div>
+
+      <!-- System Health Footer & Interactive Ping -->
+      <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <div class="flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="statSystemHealth" class="text-[9px]">SYSTEM STATUS</span>
+        </div>
+        <button id="glitchStatsPingBtn" type="button" title="Send digital ping" class="text-[9px] px-2 py-0.5 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition cursor-pointer active:scale-95">
+          <span id="statPingText">Ping Glitch ⚡</span>
+        </button>
+      </div>
+
+      <!-- Stats speech tail pointer -->
+      <div id="glitchStatsTail" class="absolute -bottom-1.5 right-5 rtl:right-auto rtl:left-5 w-3 h-3 bg-slate-900 border-r border-b border-emerald-500/40 transform rotate-45"></div>
+    </div>
+
+    <!-- Glitch Mascot Avatar -->
+    <button id="glitchMascot" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="glitchSpeechBubble" aria-label="Glitch - interactive digital companion. Click or press Enter to interact." title="Glitch // Digital Companion" class="group relative flex flex-col items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-emerald-500/40 hover:border-emerald-400 shadow-[0_4px_20px_rgba(0,0,0,0.4),0_0_15px_rgba(16,185,129,0.25)] hover:shadow-[0_4px_24px_rgba(0,0,0,0.5),0_0_22px_rgba(16,185,129,0.45)] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
+      
+      <!-- Top Antenna Node with pulsing emerald LED -->
+      <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+        <span id="glitchAntennaLed" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] transition-transform duration-300"></span>
+      </div>
+
+      <!-- Cyber Visor / Face Screen -->
+      <div id="glitchVisor" class="relative w-8 h-5 sm:w-9 sm:h-5.5 rounded-lg bg-slate-950/95 border border-emerald-500/30 flex items-center justify-center overflow-hidden shadow-inner">
+        
+        <!-- Visor Scanlines -->
+        <div class="absolute inset-0 glitch-visor-scanline opacity-35 pointer-events-none"></div>
+
+        <!-- Eyes Container (Smoothly tracks cursor coordinates) -->
+        <div id="glitchEyesContainer" class="relative z-10 flex items-center gap-1.5 sm:gap-2 transition-transform duration-75 ease-out">
+          <!-- Left Eye -->
+          <div id="glitchLeftEye" class="w-1.5 sm:w-2 h-2.5 sm:h-3 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981] transition-transform duration-100 origin-center"></div>
+          <!-- Right Eye -->
+          <div id="glitchRightEye" class="w-1.5 sm:w-2 h-2.5 sm:h-3 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981] transition-transform duration-100 origin-center"></div>
+        </div>
+
+        <!-- Subtle Screen Glow Reflex -->
+        <div class="absolute inset-0 bg-gradient-to-t from-emerald-500/10 via-transparent to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Tiny status LED indicator stripes underneath visor -->
+      <div class="mt-1 flex items-center gap-1 pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity">
+        <span class="w-1 h-0.5 rounded-full bg-emerald-400/80"></span>
+        <span class="w-2.5 h-0.5 rounded-full bg-emerald-400/50"></span>
+        <span class="w-1 h-0.5 rounded-full bg-emerald-400/80"></span>
+      </div>
+
+      <!-- Interactive Tooltip on hover -->
+      <span id="glitchHoverBadge" class="pointer-events-none absolute -top-7 right-0 rtl:right-auto rtl:left-0 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-900/95 border border-emerald-500/30 text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">Glitch 👀</span>
+    </button>
+  </aside>
+
+  <!-- Embedded Vanilla JavaScript logic -->
+  <!-- Modular JavaScript Entry Point -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

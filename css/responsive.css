@@ -1,0 +1,55 @@
+/* =========================================================================
+   Responsive & Accessibility Styles (Prefers-Reduced-Motion)
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-float,
+  .glitch-float-excited,
+  .glitch-celebrate,
+  .glitch-nod,
+  .glitch-tilt,
+  .glitch-spin-trick,
+  .glitch-heart-eye,
+  .glitch-thinking-visor {
+    animation: none !important;
+  }
+  .glitch-mood-icon-updating,
+  .glitch-mood-icon-updated,
+  .glitch-bubble-swap {
+    animation: none !important;
+  }
+  .glitch-eye-widening {
+    animation: none !important;
+  }
+  .glitch-confetti-particle,
+  .glitch-attractor-particle,
+  .glitch-heart-particle,
+  .glitch-antenna-ring,
+  .glitch-beacon-ripple {
+    animation: none !important;
+    display: none !important;
+  }
+  .glitch-flicker {
+    animation: none !important;
+  }
+  .glitch-wave {
+    animation: none !important;
+  }
+  .glitch-yawn {
+    animation: none !important;
+  }
+  #glitchEyesContainer {
+    transition: none !important;
+  }
+}
+
+
+/* Mascot placement and accessibility safeguards */
+#glitchContainer[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  #glitchContainer { right: 0.75rem; bottom: 0.75rem; transform: scale(.88); transform-origin: bottom right; }
+  #glitchContainer.rtl { left: 0.75rem; right: auto; transform-origin: bottom left; }
+  #glitchContainer #glitchHideBtn { min-width: 28px; min-height: 28px; }
+}
+:focus-visible { outline: 2px solid #34d399; outline-offset: 3px; }
+[hidden] { display: none !important; }

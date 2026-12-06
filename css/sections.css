@@ -1,0 +1,52 @@
+/* =========================================================================
+   Section Polishes (Profile Card, Badges & Section Highlights)
+   ========================================================================= */
+
+/* Youssif Profile Card Light Theme Polish */
+.light .about-profile-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.45), rgba(6, 182, 212, 0.45)) !important;
+  box-shadow: 0 20px 45px -15px rgba(16, 185, 129, 0.18), 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+}
+.light .about-profile-card-inner {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(226, 232, 240, 0.95) !important;
+}
+.light .about-profile-overlay {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(240, 253, 250, 0.65) 50%, rgba(204, 251, 241, 0.4) 100%) !important;
+}
+.light .about-avatar-circle {
+  background-color: #ecfdf5 !important;
+  border-color: #10b981 !important;
+  color: #047857 !important;
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.25) !important;
+}
+.light .about-avatar-status {
+  background-color: #10b981 !important;
+  border-color: #ffffff !important;
+}
+.light .about-card-title {
+  color: #0f172a !important;
+}
+.light .about-card-badge {
+  color: #047857 !important;
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+}
+.light .about-card-spec {
+  color: #475569 !important;
+}
+.light .about-card-divider {
+  border-color: #e2e8f0 !important;
+}
+.light .about-card-stat-val {
+  color: #0f172a !important;
+}
+.light .about-card-stat-val-accent {
+  color: #059669 !important;
+}
+.light .about-card-stat-lbl {
+  color: #64748b !important;
+}
+.light .about-card-v-divider {
+  background-color: #e2e8f0 !important;
+}

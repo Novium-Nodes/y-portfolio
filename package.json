@@ -1,0 +1,13 @@
+{
+  "name": "youssif-portfolio",
+  "version": "1.0.0",
+  "description": "Interactive bilingual portfolio of Youssif — Software Developer @ Novium Nodes",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "preview": "npx serve ."
+  },
+  "keywords": ["portfolio", "youssif", "novium", "static", "bilingual"],
+  "author": "Youssif",
+  "license": "MIT"
+}
