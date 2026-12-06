@@ -1,0 +1,67 @@
+/* =========================================================================
+   Base Styles, Font Overrides & Custom Scrollbar
+   ========================================================================= */
+
+:root {
+  --accent-grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+}
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+[dir="rtl"] body,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select,
+[dir="rtl"] button {
+  font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+}
+/* Ensure Font Awesome icons ALWAYS preserve their icon fonts in all modes & directions */
+.fa, .fa-solid, .fas, .fa-regular, .far, .fa-light, .fal, .fa-thin, .fa-duotone, .fad,
+[dir="rtl"] .fa, [dir="rtl"] .fa-solid, [dir="rtl"] .fas, [dir="rtl"] .fa-regular, [dir="rtl"] .far,
+[dir="rtl"] [class*="fa-solid"], [dir="rtl"] [class*="fa-regular"] {
+  font-family: "Font Awesome 6 Free" !important;
+}
+.fa-brands, .fab,
+[dir="rtl"] .fa-brands, [dir="rtl"] .fab,
+[dir="rtl"] [class*="fa-brands"] {
+  font-family: "Font Awesome 6 Brands" !important;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Theme switch animation ---------------------------------------------- */
+/* Modern browsers: one synchronized cross-fade of the whole page. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
+}
+html.theme-vt *,
+html.theme-vt *::before,
+html.theme-vt *::after {
+  transition: none !important; /* avoid per-element timing differences during the fade */
+}
+/* Fallback: every element fades its colors over the same duration. */
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease,
+              fill 0.35s ease, stroke 0.35s ease, box-shadow 0.35s ease !important;
+}
